@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doc JeevaCare - Unauthorized access page.">
+    <title>401 Unauthorized — Doc JeevaCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(184, 156, 116, 0.14), transparent 26%),
+                radial-gradient(circle at bottom right, rgba(33, 53, 71, 0.08), transparent 24%),
+                linear-gradient(180deg, #fcf9f5 0%, #f6f0e8 100%);
+            color: var(--primary-color);
+        }
+        .status-shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+        }
+        .status-card {
+            width: min(980px, 100%);
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(33, 53, 71, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(33, 53, 71, 0.08);
+            overflow: hidden;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+        }
+        .status-left, .status-right {
+            padding: 56px;
+        }
+        .status-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(184, 156, 116, 0.12);
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .status-code {
+            margin: 18px 0 8px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(72px, 12vw, 140px);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+        .status-title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 4vw, 48px);
+            margin: 0 0 16px;
+        }
+        .status-copy {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--secondary-color);
+            max-width: 56ch;
+        }
+        .status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .btn-primary-soft {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .btn-secondary-soft {
+            border: 1px solid rgba(33, 53, 71, 0.15);
+            color: var(--primary-color);
+            background: #fff;
+        }
+        .status-panel {
+            height: 100%;
+            background: linear-gradient(160deg, rgba(33, 53, 71, 0.95), rgba(48, 65, 84, 0.98));
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .status-panel h3 {
+            margin: 0 0 16px;
+            font-family: "Playfair Display", serif;
+            font-size: 32px;
+        }
+        .status-panel p {
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.82);
+        }
+        .status-list {
+            list-style: none;
+            padding: 0;
+            margin: 28px 0 0;
+            display: grid;
+            gap: 14px;
+        }
+        .status-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .status-list i {
+            color: var(--accent-color);
+            margin-top: 4px;
+        }
+        @media (max-width: 900px) {
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+            .status-left, .status-right {
+                padding: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="status-shell">
+        <section class="status-card">
+            <div class="status-grid">
+                <div class="status-left">
+                    <div class="status-kicker"><i class="fa-solid fa-triangle-exclamation"></i> Unauthorized Access</div>
+                    <div class="status-code">401</div>
+                    <h1 class="status-title">You need to sign in first.</h1>
+                    <p class="status-copy">
+                        The page or action you tried to open requires an authenticated session.
+                        Sign in again to continue booking, managing appointments, or accessing dashboard features.
+                    </p>
+                    <div class="status-actions">
+                        <a class="btn-link btn-primary-soft" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Go to Login</a>
+                        <a class="btn-link btn-secondary-soft" href="index.html"><i class="fa-solid fa-house"></i> Back to Home</a>
+                    </div>
+                </div>
+                <div class="status-right status-panel">
+                    <div>
+                        <h3>Session missing</h3>
+                        <p>
+                            Your login token may have expired, been cleared, or never existed for this browser session.
+                            The app will always send protected browser flows here when authentication is required.
+                        </p>
+                    </div>
+                    <ul class="status-list">
+                        <li><i class="fa-regular fa-circle-check"></i><span>Use the login page to restore your session.</span></li>
+                        <li><i class="fa-regular fa-circle-check"></i><span>Public pages like home, signup, and forgot password remain open.</span></li>
+                        <li><i class="fa-regular fa-circle-check"></i><span>API calls still return a proper 401 status for frontend handling.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

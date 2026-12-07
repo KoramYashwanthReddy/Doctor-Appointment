@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doc JeevaCare - Request accepted page.">
+    <title>202 Accepted — Doc JeevaCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(184, 156, 116, 0.14), transparent 26%),
+                radial-gradient(circle at bottom left, rgba(33, 53, 71, 0.08), transparent 24%),
+                linear-gradient(180deg, #fcf9f5 0%, #f6f0e8 100%);
+            color: var(--primary-color);
+        }
+        .status-shell {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+        }
+        .status-card {
+            width: min(1160px, 100%);
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(33, 53, 71, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(33, 53, 71, 0.08);
+            overflow: hidden;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            min-height: 660px;
+        }
+        .status-left, .status-right {
+            padding: 58px 60px;
+        }
+        .status-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(184, 156, 116, 0.12);
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .status-code {
+            margin: 18px 0 8px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(72px, 12vw, 140px);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+        .status-title {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(30px, 4vw, 48px);
+            margin: 0 0 16px;
+        }
+        .status-copy {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--secondary-color);
+            max-width: 56ch;
+        }
+        .status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .btn-primary-soft {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .btn-secondary-soft {
+            border: 1px solid rgba(33, 53, 71, 0.15);
+            color: var(--primary-color);
+            background: #fff;
+        }
+        .status-panel {
+            height: 100%;
+            background: linear-gradient(160deg, rgba(184, 156, 116, 0.98), rgba(214, 180, 136, 0.98));
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 0;
+            position: relative;
+        }
+        .status-panel h3 {
+            margin: 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(28px, 3vw, 34px);
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            max-width: 11ch;
+        }
+        .status-panel p {
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 42ch;
+            margin: 16px 0 0;
+        }
+        .status-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 20px;
+        }
+        .status-list li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: rgba(255, 255, 255, 0.96);
+            line-height: 1.6;
+        }
+        .status-list i {
+            color: #fff;
+            margin-top: 4px;
+            flex: 0 0 auto;
+        }
+        .email-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(33, 53, 71, 0.06);
+            margin-top: 24px;
+            color: var(--primary-color);
+            font-weight: 700;
+            word-break: break-all;
+            max-width: 100%;
+        }
+        .panel-top {
+            padding-bottom: 32px;
+        }
+        .panel-bottom {
+            margin-top: auto;
+            padding-top: 32px;
+        }
+        @media (max-width: 900px) {
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+            .status-left, .status-right {
+                padding: 36px;
+            }
+            .panel-bottom {
+                margin-top: 28px;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="status-shell">
+        <section class="status-card">
+            <div class="status-grid">
+                <div class="status-left">
+                    <div class="status-kicker"><i class="fa-solid fa-envelope-open-text"></i> Request Accepted</div>
+                    <div class="status-code">202</div>
+                    <h1 class="status-title">Your request has been accepted.</h1>
+                    <p class="status-copy" id="statusMessage">
+                        We’ve queued the next step. Please check your email for the reset link or verification action that was just requested.
+                    </p>
+                    <div class="email-chip" id="emailChip" style="display:none;">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span id="statusEmail"></span>
+                    </div>
+                    <div class="status-actions">
+                        <a class="btn-link btn-primary-soft" href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Go to Login</a>
+                        <a class="btn-link btn-secondary-soft" href="forgot-password.html"><i class="fa-solid fa-paper-plane"></i> Request Again</a>
+                    </div>
+                </div>
+                <div class="status-panel">
+                    <div class="panel-top">
+                        <h3>Check your inbox</h3>
+                        <p>
+                            If the email does not arrive right away, check spam and make sure your SMTP settings are configured.
+                            This page is the browser landing spot for accepted actions like password reset requests.
+                        </p>
+                    </div>
+                    <div class="panel-bottom">
+                        <ul class="status-list">
+                            <li><i class="fa-regular fa-circle-check"></i><span>Password reset request queued on the server.</span></li>
+                            <li><i class="fa-regular fa-circle-check"></i><span>The reset link expires after a short window.</span></li>
+                            <li><i class="fa-regular fa-circle-check"></i><span>Use the reset page from the emailed link to finish the flow.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const type = params.get("type") || "request";
+            const email = params.get("email") || "";
+            const statusMessage = document.getElementById("statusMessage");
+            const emailChip = document.getElementById("emailChip");
+            const statusEmail = document.getElementById("statusEmail");
+
+            if (type === "password-reset") {
+                statusMessage.textContent = "We accepted your password reset request and sent a secure reset link to your email.";
+            }
+
+            if (email) {
+                emailChip.style.display = "inline-flex";
+                statusEmail.textContent = email;
+            }
+        });
+    </script>
+</body>
+</html>

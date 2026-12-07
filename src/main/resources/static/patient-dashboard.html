@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5efe6;
+            --surface: rgba(255, 255, 255, 0.86);
+            --surface-strong: #ffffff;
+            --line: rgba(32, 49, 77, 0.12);
+            --ink: #1f2a3d;
+            --muted: #6c7586;
+            --accent: #c19a6b;
+            --accent-dark: #20314d;
+            --success: #2f8f5b;
+            --danger: #ba4f48;
+            --shadow: 0 20px 60px rgba(31, 42, 61, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Manrope", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(193, 154, 107, 0.16), transparent 30%),
+                linear-gradient(180deg, #fbf7f1 0%, #f4efe8 100%);
+            min-height: 100vh;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; }
+
+        .page-shell {
+            width: min(1450px, calc(100vw - 32px));
+            margin: 24px auto 40px;
+        }
+
+        .topbar, .panel, .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+
+        .topbar {
+            border-radius: 24px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, var(--accent), #e7c79c);
+            color: white;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .brand p, .subtle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+        .topbar-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(32, 49, 77, 0.06);
+            color: var(--accent-dark);
+            border: 1px solid rgba(32, 49, 77, 0.08);
+            font-weight: 700;
+        }
+
+        .logout-btn, .primary-btn, .ghost-btn, .mini-btn {
+            border: 0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+        }
+
+        .logout-btn:hover, .primary-btn:hover, .ghost-btn:hover, .mini-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .logout-btn {
+            background: var(--accent-dark);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 700;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.5fr 0.95fr;
+            gap: 18px;
+        }
+
+        .hero {
+            padding: 28px;
+            border-radius: 32px;
+            min-height: 320px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto -120px -120px auto;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(193, 154, 107, 0.22), transparent 68%);
+            pointer-events: none;
+        }
+
+        .hero-copy h2 {
+            margin: 10px 0 16px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(2.8rem, 5vw, 4.6rem);
+            line-height: 0.95;
+        }
+
+        .hero-copy p {
+            margin: 0 0 22px;
+            color: var(--muted);
+            max-width: 60ch;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            background: var(--accent-dark);
+            color: white;
+            padding: 14px 18px;
+            font-weight: 800;
+        }
+
+        .ghost-btn {
+            background: white;
+            color: var(--accent-dark);
+            border: 1px solid var(--line);
+            padding: 14px 18px;
+            font-weight: 800;
+        }
+
+        .hero-side {
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(193, 154, 107, 0.18), rgba(32, 49, 77, 0.05));
+            border: 1px solid rgba(193, 154, 107, 0.22);
+            padding: 20px;
+        }
+
+        .hero-side h3, .section-title {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .hero-side ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .card {
+            border-radius: 24px;
+            padding: 18px;
+        }
+
+        .stat-label { color: var(--muted); font-size: 0.92rem; }
+        .stat-value { font-size: 2rem; font-weight: 900; margin: 8px 0 0; color: var(--accent-dark); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .panel {
+            border-radius: 28px;
+            padding: 22px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-head p { margin: 4px 0 0; color: var(--muted); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field.full { grid-column: 1 / -1; }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 14px 15px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--ink);
+            outline: none;
+        }
+
+        textarea { min-height: 104px; resize: vertical; }
+        input:focus, select:focus, textarea:focus { border-color: rgba(193, 154, 107, 0.8); box-shadow: 0 0 0 4px rgba(193, 154, 107, 0.16); }
+
+        .table-wrap { overflow: auto; border-radius: 20px; border: 1px solid var(--line); }
+        table { width: 100%; border-collapse: collapse; min-width: 760px; background: white; }
+        th, td { padding: 14px 12px; border-bottom: 1px solid rgba(32, 49, 77, 0.08); text-align: left; font-size: 0.94rem; }
+        th { background: rgba(32, 49, 77, 0.04); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+        tr:hover td { background: rgba(193, 154, 107, 0.04); }
+
+        .status {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(32, 49, 77, 0.05);
+            color: var(--muted);
+            min-height: 46px;
+        }
+        .status.success { background: rgba(47, 143, 91, 0.1); color: var(--success); }
+        .status.error { background: rgba(186, 79, 72, 0.1); color: var(--danger); }
+
+        .result-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .result-item strong { display: block; margin-bottom: 4px; }
+        .muted { color: var(--muted); }
+
+        .small-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .inline-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mini-btn {
+            background: var(--accent-dark);
+            color: white;
+            padding: 10px 14px;
+            font-weight: 700;
+        }
+
+        .mini-btn.secondary {
+            background: white;
+            color: var(--accent-dark);
+            border: 1px solid var(--line);
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1200px) {
+            .layout, .hero, .grid-2 { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 760px) {
+            .page-shell { width: min(100vw - 18px, 100%); margin-top: 10px; }
+            .topbar { flex-direction: column; align-items: flex-start; }
+            .form-grid, .small-grid, .stats { grid-template-columns: 1fr; }
+            .hero { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">P</div>
+            <div>
+                <h1>Patient Portal</h1>
+                <p>Book, review, upload records, and track your care in one place.</p>
+            </div>
+        </div>
+        <div class="topbar-meta">
+            <span class="chip" id="roleChip">PATIENT</span>
+            <span class="chip" id="emailChip">signed in</span>
+            <button class="logout-btn" id="logoutBtn" type="button">Logout</button>
+        </div>
+    </header>
+
+    <section class="panel hero">
+        <div class="hero-copy">
+            <span class="chip">Welcome back</span>
+            <h2>Manage appointments, payments, and reports without leaving the portal.</h2>
+            <p>
+                Use the tools below to search for doctors, book visits, reschedule or cancel appointments,
+                download invoices, upload medical records, and leave post-visit feedback.
+            </p>
+            <div class="hero-actions">
+                <button class="primary-btn" type="button" data-scroll-target="bookingPanel">Book Appointment</button>
+                <button class="ghost-btn" type="button" data-scroll-target="historyPanel">View History</button>
+            </div>
+        </div>
+        <aside class="hero-side">
+            <h3>What you can do here</h3>
+            <ul>
+                <li>Search suggestions by symptoms, fee, and hospital.</li>
+                <li>Book or cancel an appointment with the logged-in email.</li>
+                <li>Review payment history, refund summary, and invoices.</li>
+                <li>Upload medical records tied to a specific appointment.</li>
+            </ul>
+        </aside>
+    </section>
+
+    <section class="stats" id="summaryCards">
+        <div class="card"><div class="stat-label">Appointments</div><div class="stat-value" id="totalAppointments">0</div></div>
+        <div class="card"><div class="stat-label">Spent</div><div class="stat-value" id="totalSpent">₹0.00</div></div>
+        <div class="card"><div class="stat-label">Refunded</div><div class="stat-value" id="totalRefunded">₹0.00</div></div>
+        <div class="card"><div class="stat-label">Refund Count</div><div class="stat-value" id="refundCount">0</div></div>
+    </section>
+
+    <div class="layout">
+        <div class="grid-1">
+            <section class="panel" id="suggestionsPanel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Doctor suggestions</h3>
+                        <p>Filter doctors from the backend recommendation endpoint.</p>
+                    </div>
+                </div>
+                <form id="suggestionForm" class="form-grid">
+                    <div class="field full">
+                        <label for="symptoms">Symptoms</label>
+                        <textarea id="symptoms" name="symptoms" placeholder="Fever, headache, chest pain..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="hospitalName">Hospital</label>
+                        <input id="hospitalName" name="hospitalName" placeholder="City Hospital">
+                    </div>
+                    <div class="field">
+                        <label for="preferredDate">Preferred date</label>
+                        <input id="preferredDate" name="preferredDate" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="maxFee">Max fee</label>
+                        <input id="maxFee" name="maxFee" type="number" step="0.01" min="0" placeholder="500">
+                    </div>
+                    <div class="field">
+                        <label for="minExperience">Min experience</label>
+                        <input id="minExperience" name="minExperience" type="number" min="0" placeholder="5">
+                    </div>
+                    <div class="field full">
+                        <label for="patientType">Patient type</label>
+                        <select id="patientType" name="patientType">
+                            <option value="NORMAL">Normal</option>
+                            <option value="PREMIUM">Premium</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <button class="primary-btn" type="submit">Get Suggestions</button>
+                    </div>
+                </form>
+                <div id="suggestionStatus" class="status">Waiting for search criteria.</div>
+                <div id="suggestionResults" class="result-list" style="margin-top: 14px;"></div>
+            </section>
+
+            <section class="panel" id="bookingPanel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Book appointment</h3>
+                        <p>Use the logged-in patient email or change it if you are booking on behalf of someone else.</p>
+                    </div>
+                </div>
+                <form id="bookingForm" class="form-grid">
+                    <div class="field">
+                        <label for="bookingName">Patient name</label>
+                        <input id="bookingName" name="bookingName" required placeholder="John Doe">
+                    </div>
+                    <div class="field">
+                        <label for="bookingEmail">Patient email</label>
+                        <input id="bookingEmail" name="bookingEmail" required>
+                    </div>
+                    <div class="field">
+                        <label for="doctorName">Doctor name</label>
+                        <input id="doctorName" name="doctorName" required placeholder="Dr. Sarah Khan">
+                    </div>
+                    <div class="field">
+                        <label for="appointmentTime">Appointment time</label>
+                        <input id="appointmentTime" name="appointmentTime" type="datetime-local" required>
+                    </div>
+                    <div class="field full">
+                        <button class="primary-btn" type="submit">Book Now</button>
+                    </div>
+                </form>
+                <div id="bookingStatus" class="status">Fill the form to create a booking.</div>
+            </section>
+
+            <section class="grid-2">
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title">Reschedule</h3>
+                            <p>Update an existing booking time.</p>
+                        </div>
+                    </div>
+                    <form id="rescheduleForm" class="grid-1">
+                        <div class="field">
+                            <label for="rescheduleId">Appointment ID</label>
+                            <input id="rescheduleId" name="rescheduleId" type="number" min="1" required>
+                        </div>
+                        <div class="field">
+                            <label for="newTime">New time</label>
+                            <input id="newTime" name="newTime" type="datetime-local" required>
+                        </div>
+                        <button class="ghost-btn" type="submit">Reschedule</button>
+                    </form>
+                    <div id="rescheduleStatus" class="status">No reschedule action yet.</div>
+                </div>
+                <div class="panel">
+                    <div class="section-head">
+                        <div>
+                            <h3 class="section-title">Cancel</h3>
+                            <p>Cancel by appointment ID.</p>
+                        </div>
+                    </div>
+                    <form id="cancelForm" class="grid-1">
+                        <div class="field">
+                            <label for="cancelId">Appointment ID</label>
+                            <input id="cancelId" name="cancelId" type="number" min="1" required>
+                        </div>
+                        <button class="ghost-btn" type="submit">Cancel Appointment</button>
+                    </form>
+                    <div id="cancelStatus" class="status">Ready to cancel appointments.</div>
+                </div>
+            </section>
+
+            <section class="panel" id="historyPanel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Appointment history</h3>
+                        <p>History is pulled from the backend with your email and date range.</p>
+                    </div>
+                    <div class="inline-actions">
+                        <button class="mini-btn secondary" id="refreshHistoryBtn" type="button">Refresh</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Fee</th>
+                            <th>Payment</th>
+                        </tr>
+                        </thead>
+                        <tbody id="appointmentHistoryBody">
+                        <tr><td colspan="8" class="muted">Loading history...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Payment history</h3>
+                        <p>Download invoices or check payment status.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Appointment</th>
+                            <th>Doctor</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Invoice</th>
+                        </tr>
+                        </thead>
+                        <tbody id="paymentHistoryBody">
+                        <tr><td colspan="7" class="muted">Loading payments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div class="grid-1">
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Medical records</h3>
+                        <p>Upload files against an appointment or download by record id.</p>
+                    </div>
+                </div>
+                <form id="recordUploadForm" class="grid-1">
+                    <div class="field">
+                        <label for="recordAppointmentId">Appointment ID</label>
+                        <input id="recordAppointmentId" name="recordAppointmentId" type="number" min="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="recordFile">File</label>
+                        <input id="recordFile" name="recordFile" type="file" required>
+                    </div>
+                    <button class="primary-btn" type="submit">Upload Record</button>
+                </form>
+                <div class="status" id="recordUploadStatus">Attach a medical file to upload.</div>
+                <form id="recordDownloadForm" class="grid-1" style="margin-top: 14px;">
+                    <div class="field">
+                        <label for="downloadRecordId">Record ID</label>
+                        <input id="downloadRecordId" name="downloadRecordId" type="number" min="1" required>
+                    </div>
+                    <button class="ghost-btn" type="submit">Download Record</button>
+                </form>
+                <div class="status" id="recordDownloadStatus">Ready to download a stored record.</div>
+            </section>
+
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Refund summary</h3>
+                        <p>Based on the patient analytics endpoint.</p>
+                    </div>
+                </div>
+                <div class="small-grid">
+                    <div class="card"><div class="stat-label">Total refunded</div><div class="stat-value" id="refundTotal">₹0.00</div></div>
+                    <div class="card"><div class="stat-label">Refund requests</div><div class="stat-value" id="refundRequests">0</div></div>
+                    <div class="card"><div class="stat-label">Remaining</div><div class="stat-value" id="refundRemaining">₹0.00</div></div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Write a review</h3>
+                        <p>Submit feedback for a completed appointment.</p>
+                    </div>
+                </div>
+                <form id="reviewForm" class="grid-1">
+                    <div class="field">
+                        <label for="reviewAppointmentId">Appointment ID</label>
+                        <input id="reviewAppointmentId" name="reviewAppointmentId" type="number" min="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="reviewRating">Rating</label>
+                        <select id="reviewRating" name="reviewRating" required>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Okay</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Bad</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="reviewComment">Comment</label>
+                        <textarea id="reviewComment" name="reviewComment" placeholder="Share your experience..."></textarea>
+                    </div>
+                    <button class="primary-btn" type="submit">Submit Review</button>
+                </form>
+                <div id="reviewStatus" class="status">Reviews help other patients make a choice.</div>
+            </section>
+
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h3 class="section-title">Request a refund</h3>
+                        <p>Use the patient refund endpoint for a payment that qualifies.</p>
+                    </div>
+                </div>
+                <form id="refundForm" class="grid-1">
+                    <div class="field">
+                        <label for="refundPaymentId">Payment ID</label>
+                        <input id="refundPaymentId" name="refundPaymentId" type="number" min="1" required>
+                    </div>
+                    <div class="field">
+                        <label for="refundAmount">Amount</label>
+                        <input id="refundAmount" name="refundAmount" type="number" min="0" step="0.01" required>
+                    </div>
+                    <button class="ghost-btn" type="submit">Request Refund</button>
+                </form>
+                <div id="refundStatus" class="status">Refund requests are routed to the backend.</div>
+            </section>
+        </div>
+    </div>
+
+    <div class="footer-note">All actions are connected to the backend APIs and guarded by your JWT role.</div>
+</div>
+
+<script src="js/portal.js"></script>
+<script>
+(() => {
+    const portal = window.DOC_PORTAL;
+    const auth = portal.requireRole(["PATIENT"]);
+    const email = auth.email || "";
+    const role = auth.role || "PATIENT";
+    const headers = { Authorization: `Bearer ${auth.token}` };
+    const today = new Date();
+    const startDate = new Date(today.getFullYear(), today.getMonth() - 3, today.getDate()).toISOString().slice(0, 10);
+    const endDate = new Date(today.getFullYear(), today.getMonth() + 1, today.getDate()).toISOString().slice(0, 10);
+
+    portal.setText(document.getElementById("emailChip"), email || "patient");
+    portal.setText(document.getElementById("roleChip"), role);
+
+    document.getElementById("logoutBtn").addEventListener("click", portal.logout);
+    document.querySelectorAll("[data-scroll-target]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const target = document.getElementById(button.getAttribute("data-scroll-target"));
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    });
+
+    const status = {
+        suggestion: document.getElementById("suggestionStatus"),
+        booking: document.getElementById("bookingStatus"),
+        reschedule: document.getElementById("rescheduleStatus"),
+        cancel: document.getElementById("cancelStatus"),
+        upload: document.getElementById("recordUploadStatus"),
+        download: document.getElementById("recordDownloadStatus"),
+        review: document.getElementById("reviewStatus"),
+        refund: document.getElementById("refundStatus"),
+    };
+
+    function setStatus(element, message, tone = "") {
+        if (!element) return;
+        element.className = `status ${tone}`.trim();
+        element.textContent = message;
+    }
+
+    function rowsFrom(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (payload && Array.isArray(payload.content)) return payload.content;
+        return [];
+    }
+
+    function toLocalDateTimeString(value) {
+        const raw = String(value || "");
+        return raw.length === 16 ? `${raw}:00` : raw;
+    }
+
+    async function refreshSummary() {
+        try {
+            const analytics = await portal.requestJson(`patient/analytics?patientEmail=${encodeURIComponent(email)}`);
+            const refunds = await portal.requestJson(`patient/refund-summary?patientEmail=${encodeURIComponent(email)}`);
+            const appointments = rowsFrom(await portal.requestJson(
+                `patient/appointments/history?patientEmail=${encodeURIComponent(email)}&startDate=${startDate}&endDate=${endDate}&page=0&size=50`
+            ));
+            const payments = rowsFrom(await portal.requestJson(
+                `patient/payments/history?patientEmail=${encodeURIComponent(email)}&startDate=${startDate}&endDate=${endDate}&page=0&size=50`
+            ));
+
+            portal.setText(document.getElementById("totalAppointments"), String(analytics.reduce((sum, item) => sum + Number(item.appointmentCount || 0), 0)));
+            portal.setText(document.getElementById("totalSpent"), portal.currency(analytics.reduce((sum, item) => sum + Number(item.totalSpent || 0), 0)));
+            portal.setText(document.getElementById("totalRefunded"), portal.currency(refunds.totalRefunded));
+            portal.setText(document.getElementById("refundCount"), String(refunds.totalRefundCount || 0));
+            portal.setText(document.getElementById("refundTotal"), portal.currency(refunds.totalRefunded));
+            portal.setText(document.getElementById("refundRequests"), String(refunds.totalRefundCount || 0));
+            portal.setText(document.getElementById("refundRemaining"), portal.currency(refunds.remainingAmount));
+
+            renderAppointmentHistory(appointments);
+            renderPaymentHistory(payments);
+        } catch (error) {
+            setStatus(status.suggestion, `Summary refresh failed: ${error.message}`, "error");
+        }
+    }
+
+    function renderAppointmentHistory(items) {
+        const tbody = document.getElementById("appointmentHistoryBody");
+        if (!items.length) {
+            tbody.innerHTML = `<tr><td colspan="8" class="muted">No appointment history found.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = items.map((item) => `
+            <tr>
+                <td>${portal.escapeHtml(item.appointmentId)}</td>
+                <td>${portal.escapeHtml(item.doctorName)}</td>
+                <td>${portal.escapeHtml(item.specialization)}</td>
+                <td>${portal.escapeHtml(portal.formatDate(item.appointmentDate))}</td>
+                <td>${portal.escapeHtml(portal.formatTime(item.slotTime))}</td>
+                <td>${portal.escapeHtml(item.status)}</td>
+                <td>${portal.escapeHtml(portal.currency(item.consultationFee))}</td>
+                <td>${portal.escapeHtml(item.paymentStatus || "-")}</td>
+            </tr>
+        `).join("");
+    }
+
+    function renderPaymentHistory(items) {
+        const tbody = document.getElementById("paymentHistoryBody");
+        if (!items.length) {
+            tbody.innerHTML = `<tr><td colspan="7" class="muted">No payments found.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = items.map((item) => `
+            <tr>
+                <td>${portal.escapeHtml(item.paymentId)}</td>
+                <td>${portal.escapeHtml(item.appointmentId)}</td>
+                <td>${portal.escapeHtml(item.doctorName)}</td>
+                <td>${portal.escapeHtml(portal.currency(item.amount))}</td>
+                <td>${portal.escapeHtml(item.paymentStatus)}</td>
+                <td>${portal.escapeHtml(portal.formatDateTime(item.paymentDate))}</td>
+                <td><button class="mini-btn secondary" data-invoice="${portal.escapeHtml(item.paymentId)}" type="button">Download</button></td>
+            </tr>
+        `).join("");
+        tbody.querySelectorAll("[data-invoice]").forEach((button) => {
+            button.addEventListener("click", () => downloadInvoice(button.getAttribute("data-invoice")));
+        });
+    }
+
+    async function downloadInvoice(paymentId) {
+        try {
+            const response = await fetch(portal.apiUrl(`patient/payments/${paymentId}/invoice`), {
+                headers
+            });
+            if (!response.ok) {
+                throw new Error(await response.text());
+            }
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            window.open(url, "_blank", "noopener,noreferrer");
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setStatus(status.refund, `Invoice ${paymentId} opened.`, "success");
+        } catch (error) {
+            setStatus(status.refund, `Invoice download failed: ${error.message}`, "error");
+        }
+    }
+
+    document.getElementById("suggestionForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const payload = {
+            symptoms: form.get("symptoms"),
+            hospitalName: form.get("hospitalName"),
+            preferredDate: form.get("preferredDate"),
+            maxFee: form.get("maxFee") ? Number(form.get("maxFee")) : null,
+            minExperience: form.get("minExperience") ? Number(form.get("minExperience")) : null,
+            patientType: form.get("patientType"),
+        };
+        try {
+            setStatus(status.suggestion, "Searching doctors...");
+            const result = await portal.requestJson("patient/suggest-doctors", {
+                method: "POST",
+                body: JSON.stringify(payload),
+            });
+            const rows = rowsFrom(result);
+            const container = document.getElementById("suggestionResults");
+            if (!rows.length) {
+                container.innerHTML = `<div class="result-item"><div><strong>No matches yet</strong><div class="muted">Try loosening the filters.</div></div></div>`;
+            } else {
+                container.innerHTML = rows.map((doctor) => `
+                    <div class="result-item">
+                        <div>
+                            <strong>${portal.escapeHtml(doctor.doctorName)} ${doctor.reliabilityBadge ? `(${portal.escapeHtml(doctor.reliabilityBadge)})` : ""}</strong>
+                            <div class="muted">${portal.escapeHtml(doctor.specialization)} · ${portal.escapeHtml(doctor.hospitalName)}</div>
+                            <div class="muted">Fee ${portal.escapeHtml(portal.currency(doctor.consultationFee))} · Rating ${portal.escapeHtml(doctor.averageRating)} · Exp ${portal.escapeHtml(doctor.experience)} yrs</div>
+                        </div>
+                        <div class="inline-actions">
+                            <button class="mini-btn secondary" type="button" data-fill-doctor="${portal.escapeHtml(doctor.doctorName)}">Use</button>
+                        </div>
+                    </div>
+                `).join("");
+                container.querySelectorAll("[data-fill-doctor]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        document.getElementById("doctorName").value = button.getAttribute("data-fill-doctor");
+                        setStatus(status.suggestion, "Doctor copied into the booking form.", "success");
+                    });
+                });
+            }
+            setStatus(status.suggestion, "Doctor suggestions loaded.", "success");
+        } catch (error) {
+            setStatus(status.suggestion, error.message, "error");
+        }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            const response = await portal.requestJson("appointments/book", {
+                method: "POST",
+                body: JSON.stringify({
+                    patientName: form.get("bookingName"),
+                    patientEmail: form.get("bookingEmail"),
+                    doctorName: form.get("doctorName"),
+                    appointmentTime: toLocalDateTimeString(form.get("appointmentTime")),
+                }),
+            });
+            setStatus(status.booking, `Booking created with ID ${response.id || response.appointmentId || "success"}.`, "success");
+            refreshSummary();
+        } catch (error) {
+            setStatus(status.booking, error.message, "error");
+        }
+    });
+
+    document.getElementById("rescheduleForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            await portal.requestJson(`patient/appointments/${form.get("rescheduleId")}/reschedule`, {
+                method: "PATCH",
+                body: JSON.stringify({ newTime: toLocalDateTimeString(form.get("newTime")) }),
+            });
+            setStatus(status.reschedule, "Appointment rescheduled successfully.", "success");
+            refreshSummary();
+        } catch (error) {
+            setStatus(status.reschedule, error.message, "error");
+        }
+    });
+
+    document.getElementById("cancelForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            await portal.requestJson(`patient/appointments/${form.get("cancelId")}/cancel`, { method: "PATCH" });
+            setStatus(status.cancel, "Appointment cancelled successfully.", "success");
+            refreshSummary();
+        } catch (error) {
+            setStatus(status.cancel, error.message, "error");
+        }
+    });
+
+    document.getElementById("recordUploadForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        const file = document.getElementById("recordFile").files[0];
+        const payload = new FormData();
+        payload.append("appointmentId", form.get("recordAppointmentId"));
+        payload.append("file", file);
+        payload.append("role", "PATIENT");
+        try {
+            const response = await fetch(portal.apiUrl("medical-records/upload"), {
+                method: "POST",
+                headers,
+                body: payload,
+            });
+            const text = await response.text();
+            if (!response.ok) {
+                throw new Error(text || "Upload failed");
+            }
+            setStatus(status.upload, text || "Record uploaded.", "success");
+        } catch (error) {
+            setStatus(status.upload, error.message, "error");
+        }
+    });
+
+    document.getElementById("recordDownloadForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            const response = await fetch(portal.apiUrl(`medical-records/${form.get("downloadRecordId")}?patientEmail=${encodeURIComponent(email)}`), {
+                headers,
+            });
+            if (!response.ok) {
+                throw new Error(await response.text());
+            }
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            window.open(url, "_blank", "noopener,noreferrer");
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setStatus(status.download, "Record download started.", "success");
+        } catch (error) {
+            setStatus(status.download, error.message, "error");
+        }
+    });
+
+    document.getElementById("reviewForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            const response = await fetch(portal.apiUrl("patient/review"), {
+                method: "POST",
+                headers: {
+                    ...headers,
+                    "Content-Type": "application/json",
+                    patientEmail: email,
+                },
+                body: JSON.stringify({
+                    appointmentId: Number(form.get("reviewAppointmentId")),
+                    rating: Number(form.get("reviewRating")),
+                    comment: form.get("reviewComment"),
+                }),
+            });
+            const text = await response.text();
+            if (!response.ok) throw new Error(text || "Review failed");
+            setStatus(status.review, text || "Review submitted.", "success");
+        } catch (error) {
+            setStatus(status.review, error.message, "error");
+        }
+    });
+
+    document.getElementById("refundForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        try {
+            const response = await portal.requestJson(`patient/refund/${form.get("refundPaymentId")}?amount=${encodeURIComponent(form.get("refundAmount"))}`, {
+                method: "POST",
+            });
+            setStatus(status.refund, typeof response === "string" ? response : "Refund requested.", "success");
+            refreshSummary();
+        } catch (error) {
+            setStatus(status.refund, error.message, "error");
+        }
+    });
+
+    document.getElementById("refreshHistoryBtn").addEventListener("click", refreshSummary);
+
+    refreshSummary();
+})();
+</script>
+</body>
+</html>

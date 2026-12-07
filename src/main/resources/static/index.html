@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura - The premium healthcare and doctor appointment platform made beautifully simple. Book top-rated doctors, access digital prescriptions, and manage secure medical records.">
+    <title>Aura — Healthcare, made beautifully simple.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <svg viewBox="0 0 100 100" class="heartbeat-svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(184, 156, 116, 0.2)" stroke-width="2"/>
+                    <path d="M 15 50 L 35 50 L 42 30 L 48 70 L 55 45 L 58 55 L 63 50 L 85 50" fill="none" stroke="#B89C74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pulse-path"/>
+                </svg>
+            </div>
+            <div class="loader-text">
+                <span class="brand-name">AURA</span>
+                <span class="loader-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+
+    <!-- Sticky Blurred Header -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="index.html" class="logo-link">
+                <svg class="logo-heart-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B89C74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="logo-text">Doc JeevaCare</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link-item active">Home</a></li>
+                <li><a href="#doctors" class="nav-link-item">Find Doctors</a></li>
+                <li><a href="#features" class="nav-link-item">Specialties</a></li>
+                <li><a href="#why-us" class="nav-link-item">About Us</a></li>
+                <li><a href="#pricing" class="nav-link-item">Pricing</a></li>
+                <li><a href="#faq" class="nav-link-item">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/doctor/login.html" class="btn btn-secondary btn-nav ripple-btn">
+                    <span>Login</span>
+                </a>
+                <a href="/doctor/signup.html" class="btn btn-primary btn-nav ripple-btn btn-signup-nav">
+                    <span>Sign Up</span>
+                </a>
+            </div>
+
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-glow-blob"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Left Editorial Text -->
+                <div class="hero-left">
+                    <div class="badge-pill hero-badge-pill">
+                        <i class="fa-regular fa-circle-check badge-icon-chk"></i>
+                        <span class="badge-text">Trusted Healthcare Partner</span>
+                    </div>
+                    <h1 class="hero-heading split-words">
+                        Healthcare,<br>made beautifully <span class="serif-highlight">simple.</span>
+                    </h1>
+                    <p class="hero-subheading">
+                        Book doctor appointments instantly, consult online, and manage your health — all in one place.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#booking" class="btn btn-primary btn-large ripple-btn magnetic-btn hero-btn-book">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <span>Book Appointment</span>
+                        </a>
+                        <a href="#doctors" class="btn btn-secondary btn-large ripple-btn magnetic-btn hero-btn-find">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Find Doctors</span>
+                        </a>
+                    </div>
+                    <div class="hero-checklist">
+                        <div class="check-item">
+                            <i class="fa-regular fa-circle-check text-gold"></i>
+                            <span>Verified Doctors</span>
+                        </div>
+                        <div class="checklist-line"></div>
+                        <div class="check-item">
+                            <i class="fa-solid fa-lock text-gold"></i>
+                            <span>Secure & Private</span>
+                        </div>
+                        <div class="checklist-line"></div>
+                        <div class="check-item">
+                            <i class="fa-solid fa-bolt text-gold"></i>
+                            <span>Quick Booking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase -->
+                <div class="hero-right">
+                    <div class="hero-image-container scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop" alt="Doctor consulting family" class="hero-main-img">
+                        
+                        <!-- Floating Badges Overlapping at the bottom of the image -->
+                        <div class="hero-floating-badges">
+                            <div class="floating-badge-card" data-speed="0.8">
+                                <div class="badge-icon-wrapper consultation">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B89C74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4.82 18.06c.09-.23.23-.44.41-.62l7.08-7.08a3 3 0 1 1 4.24 4.24l-7.08 7.08a2.5 2.5 0 0 1-3.54 0c-.4-.4-.68-.92-.81-1.48L4 16l2.06-1.03c-.22.65-.05 1.4.41 1.86a2.5 2.5 0 0 1 .35.23z"/>
+                                        <path d="M19 5h-1a2 2 0 0 0-2 2v1"/>
+                                        <path d="M12 22a7 7 0 0 1-7-7"/>
+                                    </svg>
+                                </div>
+                                <div class="badge-text-content">
+                                    <h4>Online Consultations</h4>
+                                    <p>Consult doctors from the comfort of your home.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="floating-badge-card" data-speed="1.2">
+                                <div class="badge-icon-wrapper appointment">
+                                    <i class="fa-regular fa-calendar-check"></i>
+                                </div>
+                                <div class="badge-text-content">
+                                    <h4>Easy Appointments</h4>
+                                    <p>Book appointments in just a few clicks.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="floating-badge-card" data-speed="1.0">
+                                <div class="badge-icon-wrapper records">
+                                    <i class="fa-regular fa-shield-halved"></i>
+                                </div>
+                                <div class="badge-text-content">
+                                    <h4>Health Records</h4>
+                                    <p>Store & access your medical records securely.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar Card -->
+            <div class="search-bar-card">
+                <div class="search-field">
+                    <div class="field-icon-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div class="field-content">
+                        <label>Search Doctor</label>
+                        <input type="text" placeholder="e.g. Cardiologist">
+                    </div>
+                </div>
+                <div class="field-separator"></div>
+                <div class="search-field">
+                    <div class="field-icon-wrapper">
+                        <i class="fa-solid fa-grip-vertical"></i>
+                    </div>
+                    <div class="field-content">
+                        <label>Specialty</label>
+                        <div class="select-wrapper">
+                            <select>
+                                <option disabled selected>Select specialty</option>
+                                <option>Cardiology</option>
+                                <option>Neurology</option>
+                                <option>Pediatrics</option>
+                                <option>Dermatology</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="field-separator"></div>
+                <div class="search-field">
+                    <div class="field-icon-wrapper">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="field-content">
+                        <label>Location</label>
+                        <input type="text" placeholder="Enter location">
+                    </div>
+                </div>
+                <div class="field-separator"></div>
+                <div class="search-field">
+                    <div class="field-icon-wrapper">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+                    <div class="field-content">
+                        <label>Date</label>
+                        <input type="text" placeholder="Select date" onfocus="(this.type='date')" onblur="(this.type='text')">
+                    </div>
+                </div>
+                <button class="hero-search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button>
+            </div>
+
+            <!-- Stats Counter Row -->
+            <div class="hero-stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-card-info">
+                        <h3><span class="count-up" data-target="10000">0</span>+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                </div>
+                <div class="stat-separator"></div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="stat-card-info">
+                        <h3><span class="count-up" data-target="500">0</span>+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                </div>
+                <div class="stat-separator"></div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="stat-card-info">
+                        <h3><span class="count-up" data-target="50">0</span>+</h3>
+                        <p>Specialties</p>
+                    </div>
+                </div>
+                <div class="stat-separator"></div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <div class="stat-card-info">
+                        <h3><span class="count-up" data-target="98">0</span>%</h3>
+                        <p>Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <h3 class="trust-title scroll-reveal">Trusted by the World's Leading Healthcare Networks</h3>
+            <div class="trust-logos scroll-reveal">
+                <div class="logo-item"><i class="fa-solid fa-hospital-user"></i> <span>Mayo Clinic</span></div>
+                <div class="logo-item"><i class="fa-solid fa-kit-medical"></i> <span>Mount Sinai</span></div>
+                <div class="logo-item"><i class="fa-solid fa-heart-pulse"></i> <span>Cleveland Clinic</span></div>
+                <div class="logo-item"><i class="fa-solid fa-user-doctor"></i> <span>Johns Hopkins</span></div>
+                <div class="logo-item"><i class="fa-solid fa-house-medical"></i> <span>Kaiser Permanente</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Bento Grid) -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header scroll-reveal text-center">
+                <div class="features-badge-pill">
+                    <span class="features-badge-dot"></span>
+                    <span class="features-badge-text">Our Features</span>
+                </div>
+                <h2 class="section-heading">Designed for premium patients.<br>Built for absolute <span class="serif-highlight">simplicity.</span></h2>
+                <p class="section-subheading">A curated ecosystem engineered to eliminate hospital friction, reduce waiting times, and bring state-of-the-art clinical expertise straight to your screen.</p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="bento-grid">
+                
+                <!-- Card 1: Scheduling (Large) -->
+                <div class="bento-card bento-large scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <h3>Intelligent Appointment Scheduling</h3>
+                        <p>Our smart allocation engine matches you with available specialists instantly by your slot needs, insurance policy, and preference in seconds.</p>
+                    </div>
+                    <div class="bento-visual scheduling-visual">
+                        <div class="scheduler-slots">
+                            <div class="slot-row">
+                                <span class="slot-time">09:00 AM</span>
+                                <span class="slot-status">Free</span>
+                            </div>
+                            <div class="slot-row">
+                                <span class="slot-time">11:30 AM</span>
+                                <span class="slot-status">Free</span>
+                            </div>
+                            <div class="slot-row active-slot">
+                                <span class="slot-time">02:30 PM</span>
+                                <span class="slot-status">Selected</span>
+                            </div>
+                            <div class="slot-row">
+                                <span class="slot-time">04:00 PM</span>
+                                <span class="slot-status">Free</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Doctor Search (Medium) -->
+                <div class="bento-card bento-medium scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3>Elite Doctor Directory</h3>
+                        <p>Search among 10,000+ board-certified specialists with filters by skills, language, spoken, and near availability.</p>
+                    </div>
+                    <div class="bento-visual search-visual">
+                        <div class="bento-search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" placeholder="Search specialists, skills, treatment..." disabled>
+                            <button class="bento-search-btn">Search</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Real-Time Availability (Small) -->
+                <div class="bento-card bento-small scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <h3>Real-time Live Sync</h3>
+                        <p>Slot availability updates in real time avoiding double booking.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Medical Records (Small) -->
+                <div class="bento-card bento-small scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-regular fa-shield-halved"></i>
+                        </div>
+                        <h3>Encrypted Records</h3>
+                        <p>HIPAA-compliant secure locker for medical charts.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Digital Prescriptions (Small) -->
+                <div class="bento-card bento-small scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-regular fa-file-lines"></i>
+                        </div>
+                        <h3>Digital Prescriptions</h3>
+                        <p>Get directly to your chosen local pharmacy automatically. Downloadable formats instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6: Dashboard Integrations (Large) -->
+                <div class="bento-card bento-large scroll-reveal">
+                    <div class="bento-content">
+                        <div class="bento-icon-box">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+                        <h3>Role-Based Dashboards</h3>
+                        <p>Fully tailored portals for Patients, Doctors, and Hospital Admins. Coordinate care, manage billing easily and export data with a click.</p>
+                    </div>
+                    <div class="bento-visual dashboard-visual">
+                        <div class="mini-dashboard-container">
+                            <div class="dashboard-header-row">
+                                <span class="db-tab active">Patient</span>
+                                <span class="db-tab">Doctor</span>
+                                <span class="db-tab">Admin</span>
+                                <i class="fa-solid fa-gear settings-icon"></i>
+                            </div>
+                            <div class="dashboard-data-row">
+                                <span class="db-label">Upcoming Appointments</span>
+                                <span class="db-value">3</span>
+                            </div>
+                            <div class="dashboard-data-row">
+                                <span class="db-label">Outstanding Bills</span>
+                                <span class="db-value text-gold">₹2,450</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: And More (Medium) -->
+                <div class="bento-card bento-medium scroll-reveal bento-and-more">
+                    <div class="bento-content">
+                        <h3>And More</h3>
+                    </div>
+                    <div class="and-more-dashed-box">
+                        <div class="more-item">
+                            <i class="fa-regular fa-circle-check"></i>
+                            <span>Smart Triage & Routing</span>
+                        </div>
+                        <div class="more-item">
+                            <i class="fa-regular fa-circle-check"></i>
+                            <span>24x7 Support & Safety</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bento Section Bottom Footer -->
+            <div class="bento-footer scroll-reveal">
+                <div class="bento-footer-item">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Secure & Private</span>
+                </div>
+                <div class="bento-footer-line"></div>
+                <div class="bento-footer-item">
+                    <i class="fa-regular fa-shield-halved"></i>
+                    <span>Trusted by 10,000+ Patients</span>
+                </div>
+                <div class="bento-footer-line"></div>
+                <div class="bento-footer-item">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Quick & Effortless</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="why-us-section">
+        <div class="container">
+            <div class="why-grid">
+                <!-- Left column -->
+                <div class="why-left scroll-reveal">
+                    <div class="why-badge-pill">
+                        <span class="why-badge-dot"></span>
+                        <span class="why-badge-text">Our Care Model</span>
+                    </div>
+                    <h2 class="section-heading">Why Aura is the preferred <span class="serif-highlight">care model</span></h2>
+                    <p class="section-subheading">We’ve designed the medical consulting workflow from scratch. No cold waiting rooms. No broken scheduling systems. Only high-touch concierge medical care.</p>
+                    
+                    <div class="why-reasons-timeline">
+                        <div class="timeline-line-dashed"></div>
+                        <div class="timeline-cards-line-dashed"></div>
+                        
+                        <!-- Item 1 -->
+                        <div class="reason-timeline-item">
+                            <div class="reason-num-bubble">01</div>
+                            <div class="reason-icon-card">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <div class="reason-content-text">
+                                <h4>Fast Consultation Booking</h4>
+                                <p>Book appointments in under 2 minutes. Average wait time for virtual visits is less than 5 minutes.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="reason-timeline-item">
+                            <div class="reason-num-bubble">02</div>
+                            <div class="reason-icon-card">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="reason-content-text">
+                                <h4>Globally Renowned Doctors</h4>
+                                <p>We partner with board-certified specialists with over 10 years of clinical experience.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="reason-timeline-item">
+                            <div class="reason-num-bubble">03</div>
+                            <div class="reason-icon-card">
+                                <i class="fa-regular fa-shield-halved"></i>
+                            </div>
+                            <div class="reason-content-text">
+                                <h4>Zero-Friction Payments</h4>
+                                <p>Insurance-only processing, transparent pricing, and direct claim filing with major insurance providers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Right Column with Floating Cards Overlay -->
+                <div class="why-right scroll-reveal">
+                    <div class="why-visual-wrapper-new">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop" alt="Stethoscope and laptop" class="why-new-img">
+                        
+                        <!-- Top-Right Floating Card -->
+                        <div class="floating-overlay-card-new speed-card-new">
+                            <div class="speed-icon-wrapper-new">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="overlay-card-text">
+                                <h5>2.4 mins</h5>
+                                <p>Average Booking Speed</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Bottom-Left Floating Card -->
+                        <div class="floating-overlay-card-new secure-card-new">
+                            <div class="secure-icon-wrapper-new">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div class="overlay-card-text">
+                                <h5>Secure & Compliant</h5>
+                                <p>HIPAA & Data Privacy Compliant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Stats Row -->
+            <div class="why-stats-row-new scroll-reveal">
+                <div class="why-stat-card-new">
+                    <div class="why-stat-icon-wrapper-new">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="why-stat-info-new">
+                        <h3>10,000+</h3>
+                        <p>Happy Patients</p>
+                    </div>
+                </div>
+                <div class="why-stat-separator-new"></div>
+                <div class="why-stat-card-new">
+                    <div class="why-stat-icon-wrapper-new">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="why-stat-info-new">
+                        <h3>500+</h3>
+                        <p>Expert Doctors</p>
+                    </div>
+                </div>
+                <div class="why-stat-separator-new"></div>
+                <div class="why-stat-card-new">
+                    <div class="why-stat-icon-wrapper-new">
+                        <i class="fa-regular fa-shield-halved"></i>
+                    </div>
+                    <div class="why-stat-info-new">
+                        <h3>98%</h3>
+                        <p>Patient Satisfaction</p>
+                    </div>
+                </div>
+                <div class="why-stat-separator-new"></div>
+                <div class="why-stat-card-new">
+                    <div class="why-stat-icon-wrapper-new">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="why-stat-info-new">
+                        <h3>2.4 mins</h3>
+                        <p>Avg. Booking Speed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section">
+        <div class="container">
+            <div class="section-header scroll-reveal text-center">
+                <div class="how-badge-pill">
+                    <i class="fa-regular fa-user badge-icon-user"></i>
+                    <span class="how-badge-text">How It Works</span>
+                </div>
+                <h2 class="section-heading">Your path to care, <span class="serif-highlight">mapped out</span></h2>
+                <p class="section-subheading">A simple, stress-free 4-step experience to connecting with the right care, every time.</p>
+            </div>
+
+            <!-- Steps Container -->
+            <div class="how-steps-container scroll-reveal">
+                <!-- Left Vertical Line Guide -->
+                <div class="steps-progress-line-container">
+                    <div class="steps-progress-line-background"></div>
+                    <div class="steps-progress-line-active"></div>
+                </div>
+                
+                <div class="steps-list">
+                    <!-- Step 1 -->
+                    <div class="step-item-new active-step">
+                        <div class="step-bubble-num">1</div>
+                        <div class="step-card-new">
+                            <div class="step-card-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <div class="step-card-info-new">
+                                <h4>Search Doctor</h4>
+                                <p>Find top-rated and verified doctors by specialty, symptoms, or location near you.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="step-item-new active-step">
+                        <div class="step-bubble-num">2</div>
+                        <div class="step-card-new">
+                            <div class="step-card-icon">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <div class="step-card-info-new">
+                                <h4>Choose Time Slot</h4>
+                                <p>Select a time that suits you. View fees, doctor profile, and real-time availability.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="step-item-new">
+                        <div class="step-bubble-num">3</div>
+                        <div class="step-card-new">
+                            <div class="step-card-icon">
+                                <i class="fa-regular fa-clipboard"></i>
+                            </div>
+                            <div class="step-card-info-new">
+                                <h4>Confirm Appointment</h4>
+                                <p>Complete a quick and secure booking. Enter your medical details and verify booking instantly.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="step-item-new">
+                        <div class="step-bubble-num">4</div>
+                        <div class="step-card-new">
+                            <div class="step-card-icon">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div class="step-card-info-new">
+                                <h4>Attend Consultation</h4>
+                                <p>Join the secure video consultation at the time. Follow the doctor's advice and get your e-prescription.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Horizontal Trust Bar -->
+            <div class="how-trust-bar-new scroll-reveal">
+                <div class="how-trust-card-new">
+                    <div class="how-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-shield-halved"></i>
+                    </div>
+                    <div class="how-trust-info-new">
+                        <h3>Secure & Private</h3>
+                        <p>Your data is 100% secure and confidential.</p>
+                    </div>
+                </div>
+                <div class="how-trust-separator-new"></div>
+                <div class="how-trust-card-new">
+                    <div class="how-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <div class="how-trust-info-new">
+                        <h3>Trusted Doctors</h3>
+                        <p>All doctors are verified and experienced.</p>
+                    </div>
+                </div>
+                <div class="how-trust-separator-new"></div>
+                <div class="how-trust-card-new">
+                    <div class="how-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="how-trust-info-new">
+                        <h3>Quick & Easy</h3>
+                        <p>Book in minutes and consult from anywhere.</p>
+                    </div>
+                </div>
+                <div class="how-trust-separator-new"></div>
+                <div class="how-trust-card-new">
+                    <div class="how-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="how-trust-info-new">
+                        <h3>24/7 Support</h3>
+                        <p>We're here to help, anytime you need.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Showcase Section -->
+    <section id="doctors" class="doctors-section">
+        <div class="container">
+            <div class="section-header scroll-reveal text-center">
+                <div class="specialists-badge-pill">
+                    <i class="fa-solid fa-users badge-icon-users"></i>
+                    <span class="specialists-badge-text">Our Specialists</span>
+                </div>
+                <h2 class="section-heading">Meet our elite medical specialists</h2>
+                <p class="section-subheading">A highly vetted directory of leading consultants, researchers, and specialists dedicated to absolute patient care excellence.</p>
+            </div>
+
+            <!-- Doctor Category Filter Tabs -->
+            <div class="filter-tabs scroll-reveal">
+                <button class="filter-tab active" data-filter="all">
+                    <i class="fa-solid fa-grip-vertical"></i>
+                    <span>All Specialties</span>
+                </button>
+                <button class="filter-tab" data-filter="cardiology">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>Cardiology</span>
+                </button>
+                <button class="filter-tab" data-filter="neurology">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Neurology</span>
+                </button>
+                <button class="filter-tab" data-filter="pediatrics">
+                    <i class="fa-solid fa-baby"></i>
+                    <span>Pediatrics</span>
+                </button>
+                <button class="filter-tab" data-filter="dermatology">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>Dermatology</span>
+                </button>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="doctors-grid scroll-reveal">
+                <!-- Doctor 1 -->
+                <div class="doctor-card" data-category="cardiology">
+                    <div class="doctor-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=500&auto=format&fit=crop" alt="Dr. Evelyn Sinclair" class="doctor-img">
+                        <span class="availability-badge-new available">
+                            <span class="status-dot-new"></span>
+                            <span>Available Today</span>
+                        </span>
+                    </div>
+                    <div class="doctor-details">
+                        <div class="doctor-header-row">
+                            <h3>Dr. Evelyn Sinclair</h3>
+                            <div class="rating-badge-new">
+                                <i class="fa-solid fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="specialty-text">Chief of Cardiology</p>
+                        <ul class="doctor-stats-list">
+                            <li><i class="fa-regular fa-briefcase"></i> <span>18+ Years Exp</span></li>
+                            <li><i class="fa-solid fa-globe"></i> <span>English, Hindi</span></li>
+                            <li><i class="fa-regular fa-hospital"></i> <span>Mercy Cardiac Hospital</span></li>
+                        </ul>
+                        <div class="doctor-footer-row-new">
+                            <div class="price-box-new">
+                                <span class="price-lbl-new">Consultation Fee</span>
+                                <span class="price-val-new">$180</span>
+                            </div>
+                            <a href="#booking" class="doc-visit-btn">
+                                <span>Book Visit</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="doctor-card" data-category="neurology">
+                    <div class="doctor-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=500&auto=format&fit=crop" alt="Dr. Marcus Vance" class="doctor-img">
+                        <span class="availability-badge-new available">
+                            <span class="status-dot-new"></span>
+                            <span>Available Tomorrow</span>
+                        </span>
+                    </div>
+                    <div class="doctor-details">
+                        <div class="doctor-header-row">
+                            <h3>Dr. Marcus Vance</h3>
+                            <div class="rating-badge-new">
+                                <i class="fa-solid fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="specialty-text">Consultant Neurologist</p>
+                        <ul class="doctor-stats-list">
+                            <li><i class="fa-regular fa-briefcase"></i> <span>11+ Years Exp</span></li>
+                            <li><i class="fa-solid fa-globe"></i> <span>English, Spanish</span></li>
+                            <li><i class="fa-regular fa-hospital"></i> <span>Royal Neuro Hospital</span></li>
+                        </ul>
+                        <div class="doctor-footer-row-new">
+                            <div class="price-box-new">
+                                <span class="price-lbl-new">Consultation Fee</span>
+                                <span class="price-val-new">$220</span>
+                            </div>
+                            <a href="#booking" class="doc-visit-btn">
+                                <span>Book Visit</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="doctor-card" data-category="pediatrics">
+                    <div class="doctor-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1594824813573-246434de83fb?q=80&w=500&auto=format&fit=crop" alt="Dr. Clara Sterling" class="doctor-img">
+                        <span class="availability-badge-new offline">
+                            <span class="status-dot-new offline"></span>
+                            <span>Next Week</span>
+                        </span>
+                    </div>
+                    <div class="doctor-details">
+                        <div class="doctor-header-row">
+                            <h3>Dr. Clara Sterling</h3>
+                            <div class="rating-badge-new">
+                                <i class="fa-solid fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="specialty-text">Senior Pediatrician</p>
+                        <ul class="doctor-stats-list">
+                            <li><i class="fa-regular fa-briefcase"></i> <span>9+ Years Exp</span></li>
+                            <li><i class="fa-solid fa-globe"></i> <span>English, German</span></li>
+                            <li><i class="fa-regular fa-hospital"></i> <span>Cleveland Clinic</span></li>
+                        </ul>
+                        <div class="doctor-footer-row-new">
+                            <div class="price-box-new">
+                                <span class="price-lbl-new">Consultation Fee</span>
+                                <span class="price-val-new">$150</span>
+                            </div>
+                            <a href="#booking" class="doc-visit-btn">
+                                <span>Book Visit</span>
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom View All Doctors Button -->
+            <div class="doctors-bottom-btn-wrapper text-center scroll-reveal" style="margin-top: 40px;">
+                <a href="#booking" class="btn btn-secondary btn-large view-all-docs-btn">
+                    <i class="fa-solid fa-users"></i>
+                    <span>View All Doctors</span>
+                    <i class="fa-solid fa-chevron-right chevron-right-all"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+        </div>
+    </section>
+
+    <!-- Digital Prescription Showcase -->
+    <section class="prescription-showcase-section">
+        <div class="container">
+            <div class="showcase-grid">
+                <!-- Left description details -->
+                <div class="showcase-right scroll-reveal">
+                    <div class="rx-badge-pill">
+                        <i class="fa-regular fa-file-lines badge-icon-rx"></i>
+                        <span class="rx-badge-text">Smart Digital Prescription System</span>
+                    </div>
+                    <h2 class="section-heading">Digital prescriptions,<br>issued <span class="serif-highlight">instantly</span></h2>
+                    <p class="section-subheading">Access and manage all prescriptions in one secure, unified dashboard. Never worry about losing paper records again.</p>
+                    
+                    <ul class="bullet-list-new">
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span><strong>Automated refills</strong> remind directly to your preferred pharmacy.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span><strong>Direct dosage instructions</strong> with free reminders on your phone.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span><strong>Download signed PDF records</strong> for clinical records or travel.</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="rx-cta-buttons-new">
+                        <button class="btn btn-primary rx-btn-download" onclick="alert('Downloading Sample Prescription PDF...')">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download Sample PDF</span>
+                        </button>
+                        <button class="btn btn-secondary rx-btn-demo" onclick="alert('Launching Live Demo...')">
+                            <i class="fa-regular fa-circle-play"></i>
+                            <span>View Demo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right prescription visual mock -->
+                <div class="showcase-left scroll-reveal">
+                    <div class="prescription-sheet-new">
+                        <div class="prescription-sheet-header-new">
+                            <div class="rx-logo-new">
+                                <svg class="logo-heart-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B89C74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <span class="rx-logo-text-new">Doc <span class="text-gold">JeevaCare</span></span>
+                            </div>
+                            <div class="rx-doc-meta-new">
+                                <h4>Dr. Evelyn Sinclair</h4>
+                                <p>MD, DM - Cardiology</p>
+                            </div>
+                        </div>
+                        
+                        <div class="rx-divider-new"></div>
+                        
+                        <div class="rx-patient-meta-new">
+                            <div class="rx-meta-col">
+                                <span class="rx-meta-lbl">Patient:</span>
+                                <span class="rx-meta-val">Alexander Mehar</span>
+                            </div>
+                            <div class="rx-meta-col text-right">
+                                <span class="rx-meta-lbl">Date:</span>
+                                <span class="rx-meta-val">12 Apr 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="rx-divider-new"></div>
+                        
+                        <div class="rx-body-new">
+                            <!-- Item 1 -->
+                            <div class="rx-med-item-new">
+                                <div class="rx-med-header-new">
+                                    <span class="rx-med-name-new">Lipitor 20mg (Atorvastatin)</span>
+                                    <span class="rx-med-qty-new">Qty: 30</span>
+                                </div>
+                                <p class="rx-med-sig-new">Take 1 tablet daily after dinner for cholesterol management.</p>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="rx-med-item-new">
+                                <div class="rx-med-header-new">
+                                    <span class="rx-med-name-new">Centrum O 100mg</span>
+                                    <span class="rx-med-qty-new">Qty: 60</span>
+                                </div>
+                                <p class="rx-med-sig-new">Take 1 capsule daily after food for general health.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="rx-divider-new"></div>
+                        
+                        <div class="rx-footer-new">
+                            <div class="rx-signature-new">
+                                <span class="rx-sig-lbl-new">DIGITALLY SIGNED & VERIFIED</span>
+                                <span class="rx-sig-text-new">Evelyn Sinclair</span>
+                            </div>
+                            <div class="rx-id-new">
+                                <span class="rx-id-lbl-new">ID: DC-2024-4587</span>
+                            </div>
+                        </div>
+
+                        <!-- Micro-trust badges -->
+                        <div class="rx-micro-trust-new">
+                            <div class="micro-badge-new">
+                                <i class="fa-regular fa-shield-halved"></i>
+                                <div class="micro-badge-text-new">
+                                    <h6>Secure & Verified</h6>
+                                    <p>Digitally signed prescription</p>
+                                </div>
+                            </div>
+                            <div class="micro-badge-new">
+                                <i class="fa-solid fa-lock"></i>
+                                <div class="micro-badge-text-new">
+                                    <h6>HIPAA Compliant</h6>
+                                    <p>Your data is always safe</p>
+                                </div>
+                            </div>
+                            <div class="micro-badge-new">
+                                <i class="fa-regular fa-clock"></i>
+                                <div class="micro-badge-text-new">
+                                    <h6>24/7 Access</h6>
+                                    <p>Access anytime, anywhere</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom stats/trust row -->
+            <div class="rx-stats-row-new scroll-reveal">
+                <div class="rx-stat-card-new">
+                    <div class="rx-stat-icon-wrapper-new">
+                        <i class="fa-regular fa-shield-halved"></i>
+                    </div>
+                    <div class="rx-stat-info-new">
+                        <h3>100% Secure</h3>
+                        <p>End-to-end encrypted and protected</p>
+                    </div>
+                </div>
+                <div class="rx-stat-separator-new"></div>
+                <div class="rx-stat-card-new">
+                    <div class="rx-stat-icon-wrapper-new">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="rx-stat-info-new">
+                        <h3>Easy Access</h3>
+                        <p>Access prescriptions anytime, anywhere</p>
+                    </div>
+                </div>
+                <div class="rx-stat-separator-new"></div>
+                <div class="rx-stat-card-new">
+                    <div class="rx-stat-icon-wrapper-new">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                    <div class="rx-stat-info-new">
+                        <h3>Paperless Records</h3>
+                        <p>Go digital and reduce paper clutter</p>
+                    </div>
+                </div>
+                <div class="rx-stat-separator-new"></div>
+                <div class="rx-stat-card-new">
+                    <div class="rx-stat-icon-wrapper-new">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <div class="rx-stat-info-new">
+                        <h3>Travel Friendly</h3>
+                        <p>Carry your prescriptions wherever you go</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Records & Security Section -->
+    <section class="security-records-section">
+        <div class="container">
+            <div class="security-grid">
+                <!-- Left Info -->
+                <div class="security-left scroll-reveal">
+                    <div class="sec-badge-pill">
+                        <i class="fa-regular fa-shield-halved badge-icon-sec"></i>
+                        <span class="sec-badge-text">Enterprise-Grade Security</span>
+                    </div>
+                    <h2 class="section-heading">Your health data,<br>shielded in <span class="serif-highlight">steel.</span></h2>
+                    <p class="section-subheading">Aura employs state-of-the-art cryptographic frameworks matching military protocols to guarantee absolute confidentiality of patient history.</p>
+
+                    <div class="security-features-new">
+                        <!-- Item 1 -->
+                        <div class="sec-feature-new">
+                            <div class="sec-feature-icon-new">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div class="sec-feature-info-new">
+                                <h4>Role-Based Encryption</h4>
+                                <p>Only authorized clinicians & systems can access your data with role-specific encryption.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="sec-feature-new">
+                            <div class="sec-feature-icon-new">
+                                <i class="fa-regular fa-clipboard"></i>
+                            </div>
+                            <div class="sec-feature-info-new">
+                                <h4>HIPAA & GDPR Compliance</h4>
+                                <p>Fully compliant with global privacy laws and standards, ensuring your data is always protected.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="sec-feature-new">
+                            <div class="sec-feature-icon-new">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <div class="sec-feature-info-new">
+                                <h4>Encrypted Cloud Records</h4>
+                                <p>Your data is encrypted, stored securely, and backed up across multiple secure data centers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Graphic Visual -->
+                <div class="security-right scroll-reveal">
+                    <div class="sec-right-graphic-new">
+                        <div class="dashed-circle-outer-new"></div>
+                        <div class="shield-wrapper-new">
+                            <svg viewBox="0 0 100 100" class="shield-svg-new">
+                                <path d="M50 12 L82 22 L82 52 C82 72 67 85 50 90 C33 85 18 72 18 52 L18 22 Z" fill="none" stroke="#B89C74" stroke-width="2" class="shield-path-new"/>
+                                <path d="M50 32 L50 70 M31 51 L69 51" fill="none" stroke="#B89C74" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <!-- Dark Lock Badge -->
+                            <div class="dark-lock-badge-new">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                        </div>
+                        <!-- Floating HIPAA Card -->
+                        <div class="floating-hipaa-card-new">
+                            <div class="floating-hipaa-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="floating-hipaa-text">
+                                <h5>HIPAA Compliant</h5>
+                                <p>Your Data is Always Safe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom trust/stats row -->
+            <div class="sec-trust-bar-new scroll-reveal">
+                <div class="sec-trust-card-new">
+                    <div class="sec-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-shield-halved"></i>
+                    </div>
+                    <div class="sec-trust-info-new">
+                        <h3>End-to-End Encryption</h3>
+                        <p>Your data is encrypted in transit & at rest</p>
+                    </div>
+                </div>
+                <div class="sec-trust-separator-new"></div>
+                <div class="sec-trust-card-new">
+                    <div class="sec-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <div class="sec-trust-info-new">
+                        <h3>Secure Data Centers</h3>
+                        <p>Stored in ISO 27001 certified data centers</p>
+                    </div>
+                </div>
+                <div class="sec-trust-separator-new"></div>
+                <div class="sec-trust-card-new">
+                    <div class="sec-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="sec-trust-info-new">
+                        <h3>Regular Security Audits</h3>
+                        <p>Continuous monitoring & vulnerability assessments</p>
+                    </div>
+                </div>
+                <div class="sec-trust-separator-new"></div>
+                <div class="sec-trust-card-new">
+                    <div class="sec-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div class="sec-trust-info-new">
+                        <h3>Access Control</h3>
+                        <p>Granular access with strict authentication protocols</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </se    <!-- Interactive Booking & Appointment Simulation -->
+    <section id="booking" class="booking-section">
+        <div class="container booking-container scroll-reveal">
+            <div class="booking-card-white-new">
+                <div class="section-header text-center">
+                    <div class="priority-badge-pill">
+                        <i class="fa-solid fa-shield-halved badge-icon-priority"></i>
+                        <span class="priority-badge-text">Priority Care</span>
+                    </div>
+                    <h2 class="section-heading">Secure your <span class="serif-highlight">priority</span> consultation</h2>
+                    <p class="section-subheading">Select your specialty, pick a certified medical professional, and reserve your consultation slot instantly.</p>
+                </div>
+
+                <div class="interactive-booking-steps">
+                    <!-- Steps Indicators -->
+                    <div class="booking-steps-nav">
+                        <div class="step-nav-divider-line"></div>
+                        <div class="step-nav-item active" data-step="1">
+                            <span class="step-nav-num">1</span>
+                            <span class="step-nav-label">Specialty</span>
+                        </div>
+                        <div class="step-nav-item" data-step="2">
+                            <span class="step-nav-num">2</span>
+                            <span class="step-nav-label">Doctor</span>
+                        </div>
+                        <div class="step-nav-item" data-step="3">
+                            <span class="step-nav-num">3</span>
+                            <span class="step-nav-label">Time</span>
+                        </div>
+                        <div class="step-nav-item" data-step="4">
+                            <span class="step-nav-num">4</span>
+                            <span class="step-nav-label">Confirm</span>
+                        </div>
+                    </div>
+
+                    <!-- Step Panels -->
+                    <div class="step-panels">
+                        <!-- Panel 1 -->
+                        <div class="step-panel active" data-step-panel="1">
+                            <h3 class="panel-section-title">Patient Details</h3>
+                            <div class="booking-user-fields">
+                                <div class="input-wrapper-new">
+                                    <i class="fa-regular fa-user input-icon-new"></i>
+                                    <input id="bookingName" type="text" class="text-input" placeholder="Full name" autocomplete="name">
+                                </div>
+                                <div class="input-wrapper-new">
+                                    <i class="fa-regular fa-envelope input-icon-new"></i>
+                                    <input id="bookingEmail" type="email" class="text-input" placeholder="Email address" autocomplete="email">
+                                </div>
+                            </div>
+                            
+                            <h3 class="panel-section-title" style="margin-top: 30px;">Choose Medical Specialty</h3>
+                            <div class="specialty-select-grid">
+                                <div class="spec-option active" data-specialty="cardiology">
+                                    <div class="check-badge-new">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <i class="fa-solid fa-heart-pulse option-icon"></i>
+                                    <h4>Cardiology</h4>
+                                    <p>Heart & Vascular Care</p>
+                                </div>
+                                <div class="spec-option" data-specialty="neurology">
+                                    <div class="check-badge-new">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <i class="fa-solid fa-brain option-icon"></i>
+                                    <h4>Neurology</h4>
+                                    <p>Brain & Nerve Care</p>
+                                </div>
+                                <div class="spec-option" data-specialty="pediatrics">
+                                    <div class="check-badge-new">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <i class="fa-solid fa-baby option-icon"></i>
+                                    <h4>Pediatrics</h4>
+                                    <p>Child & Adolescent Care</p>
+                                </div>
+                                <div class="spec-option" data-specialty="dermatology">
+                                    <div class="check-badge-new">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <i class="fa-solid fa-droplet option-icon"></i>
+                                    <h4>Dermatology</h4>
+                                    <p>Skin & Hair Care</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom Trust Row -->
+                            <div class="booking-trust-bar-new">
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Verified & Certified Doctors</h3>
+                                        <p>100% authenticated professionals</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Secure & Confidential</h3>
+                                        <p>Your data is always protected</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Instant Confirmation</h3>
+                                        <p>Book in under 60 seconds</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="step-footer-centered">
+                                <button type="button" class="btn btn-primary next-step-btn ripple-btn">
+                                    <span>Next Step</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2 -->
+                        <div class="step-panel" data-step-panel="2">
+                            <h3 class="panel-section-title">Select Specialist</h3>
+                            <div class="doctor-select-list">
+                                <div class="doc-select-item active" data-doc-id="1">
+                                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=100&auto=format&fit=crop" alt="Dr. Sinclair">
+                                    <div class="info">
+                                        <h5>Dr. Evelyn Sinclair</h5>
+                                        <p>Cardiology Specialist • $180/hr</p>
+                                    </div>
+                                    <i class="fa-solid fa-circle-check select-check"></i>
+                                </div>
+                                <div class="doc-select-item" data-doc-id="2">
+                                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=100&auto=format&fit=crop" alt="Dr. Vance">
+                                    <div class="info">
+                                        <h5>Dr. Marcus Vance</h5>
+                                        <p>Neurologist • $220/hr</p>
+                                    </div>
+                                    <i class="fa-solid fa-circle-check select-check"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Bottom Trust Row -->
+                            <div class="booking-trust-bar-new">
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Verified & Certified Doctors</h3>
+                                        <p>100% authenticated professionals</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Secure & Confidential</h3>
+                                        <p>Your data is always protected</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Instant Confirmation</h3>
+                                        <p>Book in under 60 seconds</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="step-footer-centered double-btns">
+                                <button type="button" class="btn btn-secondary prev-step-btn ripple-btn">Back</button>
+                                <button type="button" class="btn btn-primary next-step-btn ripple-btn">
+                                    <span>Next Step</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3 -->
+                        <div class="step-panel" data-step-panel="3">
+                            <h3 class="panel-section-title">Select Available Time Block</h3>
+                            <div class="time-select-grid">
+                                <div class="time-block-option active" data-time="09:00 AM">09:00 AM</div>
+                                <div class="time-block-option" data-time="11:30 AM">11:30 AM</div>
+                                <div class="time-block-option" data-time="02:30 PM">02:30 PM</div>
+                                <div class="time-block-option" data-time="04:00 PM">04:00 PM</div>
+                            </div>
+                            
+                            <!-- Bottom Trust Row -->
+                            <div class="booking-trust-bar-new">
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Verified & Certified Doctors</h3>
+                                        <p>100% authenticated professionals</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Secure & Confidential</h3>
+                                        <p>Your data is always protected</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Instant Confirmation</h3>
+                                        <p>Book in under 60 seconds</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="step-footer-centered double-btns">
+                                <button type="button" class="btn btn-secondary prev-step-btn ripple-btn">Back</button>
+                                <button type="button" class="btn btn-primary next-step-btn ripple-btn">
+                                    <span>Next Step</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4 -->
+                        <div class="step-panel" data-step-panel="4">
+                            <div class="booking-summary-box">
+                                <h4>Appointment Summary</h4>
+                                <div class="summary-line">
+                                    <span>Specialty:</span>
+                                    <strong id="summary-spec">Cardiology</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Doctor:</span>
+                                    <strong id="summary-doc">Dr. Evelyn Sinclair</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Time:</span>
+                                    <strong id="summary-time">Today, 09:00 AM</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Consultation Fee:</span>
+                                    <strong id="summary-fee">$180.00</strong>
+                                </div>
+                            </div>
+                            <p id="bookingStatus" class="form-status" aria-live="polite"></p>
+                            
+                            <!-- Bottom Trust Row -->
+                            <div class="booking-trust-bar-new">
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Verified & Certified Doctors</h3>
+                                        <p>100% authenticated professionals</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Secure & Confidential</h3>
+                                        <p>Your data is always protected</p>
+                                    </div>
+                                </div>
+                                <div class="booking-trust-separator-new"></div>
+                                <div class="booking-trust-card-new">
+                                    <div class="booking-trust-icon-wrapper-new">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div class="booking-trust-info-new">
+                                        <h3>Instant Confirmation</h3>
+                                        <p>Book in under 60 seconds</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="step-footer-centered double-btns">
+                                <button type="button" class="btn btn-secondary prev-step-btn ripple-btn">Back</button>
+                                <button type="button" class="btn btn-primary confirm-booking-btn ripple-btn" id="confirmBookingBtn">
+                                    <span>Proceed to Payment</span>
+                                    <i class="fa-solid fa-chevron-right" style="font-size: 11px; margin-left: 6px;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header scroll-reveal" style="text-align: center;">
+                <div class="priority-badge-pill">
+                    <i class="fa-regular fa-heart badge-icon-priority"></i>
+                    <span class="priority-badge-text">Trusted by Patients</span>
+                </div>
+                <h2 class="section-heading">Loved by patients, backed by <span class="serif-highlight">care.</span></h2>
+                <p class="section-subheading" style="margin-left: auto; margin-right: auto;">Real stories from real people who experienced seamless, compassionate care with Doc JeevaCare.</p>
+            </div>
+
+            <!-- Swiper Slider Container -->
+            <div class="swiper testimonials-slider scroll-reveal">
+                <div class="swiper-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="swiper-slide testimonial-card">
+                        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="testimonial-text">Booking an appointment was super easy and the doctor consultation was very smooth. Got the e-prescription instantly. Highly recommended!</p>
+                        <div class="author-details">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop" class="author-img-circle" alt="Priya Sharma">
+                            <div class="author-info">
+                                <h4>Priya Sharma</h4>
+                                <p>Bengaluru, Karnataka</p>
+                            </div>
+                            <div class="author-rating-new">
+                                <div class="stars-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="rating-num-bold">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="swiper-slide testimonial-card">
+                        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="testimonial-text">I consulted a specialist for my child from home. The experience was professional and the follow-up support is excellent.</p>
+                        <div class="author-details">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" class="author-img-circle" alt="Rahul Mehta">
+                            <div class="author-info">
+                                <h4>Rahul Mehta</h4>
+                                <p>Hyderabad, Telangana</p>
+                            </div>
+                            <div class="author-rating-new">
+                                <div class="stars-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="rating-num-bold">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="swiper-slide testimonial-card">
+                        <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="testimonial-text">The convenience of getting clinical prescriptions routed instantly to my local pharmacy is game-changing. Truly top-tier medical care.</p>
+                        <div class="author-details">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" class="author-img-circle" alt="Amit Patel">
+                            <div class="author-info">
+                                <h4>Amit Patel</h4>
+                                <p>Mumbai, Maharashtra</p>
+                            </div>
+                            <div class="author-rating-new">
+                                <div class="stars-gold">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <span class="rating-num-bold">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header scroll-reveal" style="text-align: center;">
+                <div class="priority-badge-pill">
+                    <i class="fa-solid fa-tags badge-icon-priority"></i>
+                    <span class="priority-badge-text">Fair & Transparent</span>
+                </div>
+                <h2 class="section-heading">Transparent care pricing, <span class="serif-highlight">tailored</span> for all</h2>
+                <p class="section-subheading" style="margin-left: auto; margin-right: auto;">Choose a care plan that fits your needs. No hidden fees, no surprises.<br>Quality care & protection for you and your family.</p>
+            </div>
+
+            <div class="pricing-grid scroll-reveal">
+                <!-- Card 1 -->
+                <div class="pricing-card-new">
+                    <div class="pricing-card-top">
+                        <div class="pricing-circle-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Starter Care</h3>
+                        <p class="pricing-desc-new">Perfect for individuals starting their health journey.</p>
+                        <div class="price-row-new">
+                            <span class="currency-symbol">₹</span>
+                            <span class="price-val">0</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features-new">
+                        <li><i class="fa-solid fa-check check-yes"></i> Digital Health Records</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Basic Doctor Consultations</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> E-Prescription Access</li>
+                        <li class="disabled-feature"><i class="fa-solid fa-xmark check-no"></i> Priority Appointments</li>
+                        <li class="disabled-feature"><i class="fa-solid fa-xmark check-no"></i> Health Analytics & Insights</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-secondary pricing-cta-btn">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="pricing-card-new featured-plan">
+                    <div class="most-popular-badge">
+                        <i class="fa-solid fa-star"></i> MOST POPULAR
+                    </div>
+                    <div class="pricing-card-top">
+                        <div class="pricing-circle-icon">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <h3>Professional Care</h3>
+                        <p class="pricing-desc-new">All essentials for proactive health management.</p>
+                        <div class="price-row-new">
+                            <span class="currency-symbol">₹</span>
+                            <span class="price-val">29</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features-new">
+                        <li><i class="fa-solid fa-check check-yes"></i> Unlimited Doctor Consultations</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> E-Prescription & Digital Records</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Health Analytics & Reports</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Priority Booking Support</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Cancel Anytime, No Fees</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary pricing-cta-btn">
+                        <span>Subscribe Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="pricing-card-new">
+                    <div class="pricing-card-top">
+                        <div class="pricing-circle-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3>Enterprise Care</h3>
+                        <p class="pricing-desc-new">Complete care solutions for teams and organizations.</p>
+                        <div class="price-row-new">
+                            <span class="currency-symbol">₹</span>
+                            <span class="price-val">99</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features-new">
+                        <li><i class="fa-solid fa-check check-yes"></i> All Professional Care Benefits</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Dedicated Account Manager</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Multi-User Dashboard (Up to 10)</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Advanced Health Analytics</li>
+                        <li><i class="fa-solid fa-check check-yes"></i> Custom Reports & Integrations</li>
+                    </ul>
+                    <a href="mailto:support@doctorjeevacare.com" class="btn btn-secondary pricing-cta-btn">
+                        <span>Contact Sales</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom trust bar inside pricing section -->
+            <div class="pricing-trust-bar-new scroll-reveal">
+                <div class="pricing-trust-card-new">
+                    <div class="pricing-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="pricing-trust-info-new">
+                        <h3>No Hidden Fees</h3>
+                        <p>What you see is what you pay</p>
+                    </div>
+                </div>
+                <div class="pricing-trust-separator-new"></div>
+                <div class="pricing-trust-card-new">
+                    <div class="pricing-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="pricing-trust-info-new">
+                        <h3>Secure & Private</h3>
+                        <p>Your data is encrypted and always protected</p>
+                    </div>
+                </div>
+                <div class="pricing-trust-separator-new"></div>
+                <div class="pricing-trust-card-new">
+                    <div class="pricing-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <div class="pricing-trust-info-new">
+                        <h3>Cancel Anytime</h3>
+                        <p>Flexible plans. Cancel or upgrade anytime</p>
+                    </div>
+                </div>
+                <div class="pricing-trust-separator-new"></div>
+                <div class="pricing-trust-card-new">
+                    <div class="pricing-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="pricing-trust-info-new">
+                        <h3>24/7 Support</h3>
+                        <p>We're here for you, anytime you need us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <div class="section-header scroll-reveal" style="text-align: center;">
+                <div class="priority-badge-pill">
+                    <i class="fa-solid fa-circle-question badge-icon-priority"></i>
+                    <span class="priority-badge-text">Help Center</span>
+                </div>
+                <h2 class="section-heading">Frequently <span class="serif-highlight">Asked</span> Questions</h2>
+                <p class="section-subheading" style="margin-left: auto; margin-right: auto;">Find quick answers to common questions about appointments, consultations, prescriptions, and more.</p>
+            </div>
+
+            <div class="faq-accordion-list scroll-reveal">
+                <!-- Item 1 -->
+                <div class="faq-item">
+                    <button class="faq-trigger-new">
+                        <div class="faq-trigger-left">
+                            <div class="faq-circle-icon-new">
+                                <i class="fa-regular fa-calendar-days"></i>
+                            </div>
+                            <span class="faq-question-text">How do I book an appointment?</span>
+                        </div>
+                        <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Booking a consultation is quick and easy. Simply enter your patient details, select your desired medical specialty, choose your preferred certified doctor, pick an available time block, and confirm your booking instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="faq-item">
+                    <button class="faq-trigger-new">
+                        <div class="faq-trigger-left">
+                            <div class="faq-circle-icon-new">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <span class="faq-question-text">Is my medical information secure?</span>
+                        </div>
+                        <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes. Aura uses military-grade AES 256-bit encryption. Your medical data, prescription history, and consultation transcripts can only be accessed by you and the doctors you authorize.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="faq-item">
+                    <button class="faq-trigger-new">
+                        <div class="faq-trigger-left">
+                            <div class="faq-circle-icon-new">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                            <span class="faq-question-text">Can I reschedule or cancel my appointment?</span>
+                        </div>
+                        <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, you can cancel or reschedule your consultations free of charge up to 2 hours before the scheduled time slot directly from your user dashboard panel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Support Bar -->
+            <div class="faq-support-bar-new scroll-reveal">
+                <div class="faq-support-left-new">
+                    <div class="faq-support-icon-wrapper-new">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="faq-support-text-new">
+                        <h3>Still have a question?</h3>
+                        <p>Our support team is here to help.</p>
+                    </div>
+                </div>
+                <a href="mailto:support@doctorjeevacare.com" class="faq-support-btn-new">
+                    <span>Contact Support</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="cta-circles-new">
+            <div class="circle-c1"></div>
+            <div class="circle-c2"></div>
+            <div class="circle-c3"></div>
+        </div>
+        <div class="container cta-container scroll-reveal">
+            <div class="cta-flex-wrapper-new">
+                <!-- Left Stat -->
+                <div class="cta-stat-item-new">
+                    <div class="cta-stat-circle">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="cta-stat-val">50K+</div>
+                    <div class="cta-stat-label">Happy Patients</div>
+                </div>
+
+                <!-- Middle Content -->
+                <div class="cta-content-middle-new">
+                    <div class="priority-badge-pill" style="border-color: rgba(255,255,255,0.1); background-color: rgba(184, 156, 116, 0.08); margin: 0 auto 24px auto;">
+                        <i class="fa-regular fa-heart badge-icon-priority" style="color: var(--accent-color);"></i>
+                        <span class="priority-badge-text" style="color: #FFFFFF;">Your Health, Our Priority</span>
+                    </div>
+                    <h2 class="cta-title">Ready for beautifully simple <span class="serif-highlight" style="color: var(--accent-color);">healthcare?</span></h2>
+                    <p class="cta-desc">Join thousands of patients who trust Aura for their healthcare needs.<br>Book your appointment in just a few clicks.</p>
+                    
+                    <div class="cta-buttons-new">
+                        <a href="#booking" class="cta-btn-gold-new">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            <span>Book Appointment</span>
+                        </a>
+                        <a href="mailto:support@doctorjeevacare.com" class="cta-btn-outline-new">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Talk to Us</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Stat -->
+                <div class="cta-stat-item-new">
+                    <div class="cta-stat-circle">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div class="cta-stat-val">100%</div>
+                    <div class="cta-stat-label">Secure & Private</div>
+                </div>
+            </div>
+
+            <!-- Bottom Trust Bar -->
+            <div class="cta-trust-bar-new">
+                <div class="cta-trust-card-new">
+                    <div class="cta-trust-icon-wrapper-new">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="cta-trust-info-new">
+                        <h3>Quick & Easy Booking</h3>
+                        <p>Book appointments in less than 60 seconds</p>
+                    </div>
+                </div>
+                <div class="cta-trust-separator-new"></div>
+                <div class="cta-trust-card-new">
+                    <div class="cta-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="cta-trust-info-new">
+                        <h3>Expert Doctors</h3>
+                        <p>Consult with verified specialists</p>
+                    </div>
+                </div>
+                <div class="cta-trust-separator-new"></div>
+                <div class="cta-trust-card-new">
+                    <div class="cta-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="cta-trust-info-new">
+                        <h3>Secure & Confidential</h3>
+                        <p>Your data is protected with top security</p>
+                    </div>
+                </div>
+                <div class="cta-trust-separator-new"></div>
+                <div class="cta-trust-card-new">
+                    <div class="cta-trust-icon-wrapper-new">
+                        <i class="fa-solid fa-headphones"></i>
+                    </div>
+                    <div class="cta-trust-info-new">
+                        <h3>24/7 Support</h3>
+                        <p>We're here for you anytime, anywhere</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-col">
+                <a href="index.html" class="logo-link">
+                    <span class="logo-dot"></span>
+                    <span class="logo-text">Aura</span>
+                </a>
+                <p class="footer-about-text">Elevating care through design, speed, and privacy. The ultimate medical consulting platform built for modern standards.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#doctors">Find Doctors</a></li>
+                    <li><a href="#pricing">Membership Plans</a></li>
+                    <li><a href="#booking">Book Consult</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="mailto:support@auracare.com">Contact HelpDesk</a></li>
+                    <li><a href="#faq">FAQ Library</a></li>
+                    <li><a href="#">System Status</a></li>
+                    <li><a href="#">Security Audits</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Stay Updated</h4>
+                <p class="newsletter-desc">Subscribe for the latest news on care integrations and specialists.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" placeholder="Email address" required aria-label="Email address">
+                    <button type="submit" aria-label="Submit Newsletter"><i class="fa-solid fa-arrow-right-long"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Aura Care Network Inc. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <span class="legal-dot"></span>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP / ScrollTrigger / Lenis / Swiper scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

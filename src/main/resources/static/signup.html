@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doc JeevaCare - Sign up, verify your email, and start booking appointments.">
+    <title>Sign Up - Doc JeevaCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #FAF8F5;
+            --surface: #FFFFFF;
+            --primary: #1E293B;
+            --accent: #B89C74;
+            --accent-light: #F4EFE6;
+            --accent-dark: #121824;
+            --line: #E8E3DD;
+            --text: #111827;
+            --muted: #6B7280;
+            --success: #22C55E;
+            --danger: #EF4444;
+            --shadow-premium: 0 20px 40px -15px rgba(18, 24, 36, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        /* Split Layout Container */
+        .auth-split-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Left Side: Brand Story & Dynamic Content */
+        .left-panel {
+            flex: 0 0 42%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(184, 156, 116, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(30, 41, 59, 0.25) 0%, transparent 60%),
+                linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            padding: 60px;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Decorative glowing patterns */
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(184, 156, 116, 0.12) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            transition: opacity 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            opacity: 0.9;
+        }
+
+        .brand-logo svg {
+            flex-shrink: 0;
+        }
+
+        /* Dynamic Content Holder */
+        .dynamic-content-area {
+            margin: auto 0;
+            max-width: 500px;
+        }
+
+        .dynamic-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+        }
+
+        .dynamic-eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .dynamic-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(2rem, 3.2vw, 3.5rem);
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        .dynamic-copy {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* Premium dynamic feature cards */
+        .dynamic-points {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dynamic-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .dynamic-point:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        .dynamic-point-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(184, 156, 116, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .dynamic-point-text strong {
+            display: block;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .dynamic-point-text span {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .left-footer {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .left-footer i {
+            color: var(--accent);
+        }
+
+        /* Right Side: Onboarding Form */
+        .right-panel {
+            flex: 1;
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 480px;
+            margin: auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Stepper header */
+        .stepper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            position: relative;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background-color: var(--line);
+            z-index: 0;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-index {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--surface);
+            border: 2px solid var(--line);
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .step-info {
+            text-align: center;
+        }
+
+        .step-info strong {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-info span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Stepper Active / Complete classes */
+        .step.active .step-index {
+            border-color: var(--accent);
+            background-color: var(--accent);
+            color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(184, 156, 116, 0.2);
+        }
+
+        .step.complete .step-index {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: #FFFFFF;
+        }
+
+        /* Active line status (represented by css gradient transitions conceptually) */
+
+        /* Form Titles */
+        .form-titles {
+            text-align: left;
+        }
+
+        .form-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .auth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 99px;
+            background-color: var(--accent-light);
+            border: 1px solid rgba(184, 156, 116, 0.15);
+            color: #8D7B68;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .auth-badge i {
+            color: var(--accent);
+        }
+
+        /* Form Stack */
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .text-input {
+            width: 100%;
+            height: 52px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--primary);
+            background-color: var(--surface);
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .text-input::placeholder {
+            color: #94A3B8;
+        }
+
+        .text-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(184, 156, 116, 0.12);
+        }
+
+        .text-input:read-only {
+            background-color: #F8FAFC;
+            color: var(--muted);
+            border-style: dashed;
+            cursor: not-allowed;
+        }
+
+        /* Password Specific */
+        .password-field {
+            position: relative;
+        }
+
+        .password-field .text-input {
+            padding-right: 50px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary);
+            background-color: rgba(30, 41, 59, 0.05);
+        }
+
+        /* OTP Accordion area */
+        .otp-accordion {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .auth-card.is-otp .otp-accordion {
+            max-height: 180px;
+            opacity: 1;
+            margin-top: 10px;
+        }
+
+        .otp-panel {
+            background-color: var(--accent-light);
+            border: 1.5px dashed rgba(184, 156, 116, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .otp-panel p {
+            margin: 0;
+            color: #8D7B68;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Action Buttons */
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            height: 52px;
+            border: 0;
+            border-radius: var(--radius-sm);
+            background-color: var(--primary);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 20px -10px rgba(30, 41, 59, 0.3);
+        }
+
+        .primary-btn:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -10px rgba(30, 41, 59, 0.4);
+        }
+
+        .secondary-btn {
+            width: 100%;
+            height: 52px;
+            border: 1.5px solid var(--line);
+            border-radius: var(--radius-sm);
+            background-color: var(--surface);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .secondary-btn:hover {
+            background-color: #F8FAFC;
+            border-color: var(--muted);
+        }
+
+        /* Form Status Indicator */
+        .form-status {
+            min-height: 24px;
+            font-size: 0.88rem;
+            text-align: center;
+            line-height: 1.5;
+            transition: var(--transition-smooth);
+        }
+
+        .status-success { color: var(--success); font-weight: 600; }
+        .status-error { color: var(--danger); font-weight: 600; }
+        .status-info { color: var(--accent); font-weight: 600; }
+
+        /* Form Footer */
+        .form-footer {
+            text-align: center;
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-footer a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .auth-split-container {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .left-panel {
+                flex: none;
+                width: 100%;
+                padding: 40px;
+                gap: 40px;
+            }
+
+            .right-panel {
+                flex: none;
+                width: 100%;
+                padding: 40px 24px;
+                min-height: auto;
+            }
+
+            .form-container {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-split-container">
+        <!-- Left Column: Branding and Dynamic Context Showcase -->
+        <section class="left-panel">
+            <div class="brand-header">
+                <a href="index.html" class="brand-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B89C74" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    Doc JeevaCare
+                </a>
+            </div>
+
+            <!-- Dynamic content target -->
+            <div class="dynamic-content-area" id="dynamicContentArea">
+                <div class="dynamic-eyebrow" id="dynamicEyebrow">
+                    <span class="dynamic-eyebrow-dot"></span> Secure patient onboarding
+                </div>
+                <h1 class="dynamic-title" id="dynamicTitle">
+                    Create once, verify fast, then start booking.
+                </h1>
+                <p class="dynamic-copy" id="dynamicCopy">
+                    This staged signup flow is designed for clarity. First you submit your account details, then we send a one-time password to your email, and finally you verify the code to activate your account.
+                </p>
+
+                <div class="dynamic-points" id="dynamicPoints">
+                    <div class="dynamic-point">
+                        <div class="dynamic-point-icon">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <div class="dynamic-point-text">
+                            <strong>Backend OTP flow</strong>
+                            <span>Your registration is not completed until the OTP is verified by the live backend.</span>
+                        </div>
+                    </div>
+                    <div class="dynamic-point">
+                        <div class="dynamic-point-icon">
+                            <i class="fa-solid fa-circle-nodes"></i>
+                        </div>
+                        <div class="dynamic-point-text">
+                            <strong>Role-ready account</strong>
+                            <span>The same account can later route into patient, doctor, or admin experiences.</span>
+                        </div>
+                    </div>
+                    <div class="dynamic-point">
+                        <div class="dynamic-point-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="dynamic-point-text">
+                            <strong>Starts the booking journey</strong>
+                            <span>Once verified, the account is ready for appointment booking and payment flows.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="left-footer">
+                <i class="fa-solid fa-circle-check"></i> Trusted by 10,000+ patient users globally
+            </div>
+        </section>
+
+        <!-- Right Column: Full height interactive form flow -->
+        <section class="right-panel">
+            <div class="form-container">
+                <!-- Mini layout wrapper matching authCard target toggles in script.js -->
+                <div class="auth-card" id="authCard" style="width: 100%; border: 0; background: transparent; box-shadow: none;">
+                    
+                    <!-- Stepper Header -->
+                    <div class="stepper" aria-label="Registration stages">
+                        <div class="step active" id="stepAccount">
+                            <div class="step-index">1</div>
+                            <div class="step-info">
+                                <strong>Account</strong>
+                                <span>Create login</span>
+                            </div>
+                        </div>
+                        <div class="step" id="stepOtp">
+                            <div class="step-index">2</div>
+                            <div class="step-info">
+                                <strong>Verify</strong>
+                                <span>Enter OTP</span>
+                            </div>
+                        </div>
+                        <div class="step" id="stepDone">
+                            <div class="step-index">3</div>
+                            <div class="step-info">
+                                <strong>Finish</strong>
+                                <span>Get started</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Space Spacer -->
+                    <div style="height: 32px;"></div>
+
+                    <!-- Dynamic form titles -->
+                    <div class="form-titles">
+                        <div class="auth-badge"><i class="fa-solid fa-circle-info"></i> New user registration</div>
+                        <h2 class="form-title" id="formTitle">Create Account</h2>
+                        <p class="form-subtitle" id="formSubtitle">Use your email address to receive the verification OTP.</p>
+                    </div>
+
+                    <form id="registerForm" class="form-stack" style="margin-top: 24px;">
+                        <!-- Stage 1 Fields: Account Creation -->
+                        <div id="accountFields" class="form-stack">
+                            <div class="field-group">
+                                <label class="input-label" for="registerName">Full Name</label>
+                                <input id="registerName" name="name" type="text" class="text-input" placeholder="Your full name" autocomplete="name" required>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="input-label" for="registerEmail">Email</label>
+                                <input id="registerEmail" name="email" type="email" class="text-input" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+
+                            <div class="field-group">
+                                <label class="input-label" for="registerPassword">Password</label>
+                                <div class="password-field">
+                                    <input id="registerPassword" name="password" type="password" class="text-input" placeholder="Create a secure password" autocomplete="new-password" required>
+                                    <button type="button" class="password-toggle" data-password-toggle="registerPassword" aria-label="Toggle password visibility">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stage 2 Fields: OTP Verification -->
+                        <div id="otpFields" class="form-stack" style="display: none;">
+                            <div class="otp-panel" id="otpSection">
+                                <label class="input-label" for="registerOtp">Verification OTP</label>
+                                <input id="registerOtp" name="otp" type="text" class="text-input" placeholder="Enter 6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+                                <p>Enter the code sent to your inbox to activate the account.</p>
+                            </div>
+                        </div>
+
+                        <div class="btn-stack">
+                            <button type="submit" id="registerSubmitBtn" class="primary-btn">
+                                <span>Send OTP</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button type="button" id="resendOtpBtn" class="secondary-btn" style="display: none;">Resend OTP</button>
+                        </div>
+                    </form>
+
+                    <p id="authStatus" class="form-status" aria-live="polite" style="margin-top: 16px;"></p>
+
+                    <div class="form-footer">
+                        Already have an account? <a href="login.html">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script assets -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+    <script src="js/script.js?v=1.0.4"></script>
+</body>
+</html>
